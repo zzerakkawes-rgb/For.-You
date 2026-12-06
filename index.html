@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نامەی ئاشتبوونەوە</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #f7eaf2;
+      --bg-bottom: #ebe3f7;
+      --card-bg: #fff9fc;
+      --card-border: #edd8e8;
+      --ink: #38283b;
+      --muted: #765f7a;
+      --accent-purple: #8e5ad8;
+      --accent-purple-dark: #6f3ec0;
+      --accent-pink: #ef5da8;
+      --accent-rose: #e14b64;
+      --soft-pill: #f5e6f2;
+      --shadow: 0 22px 50px rgba(98, 56, 118, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      font-family: 'Vazirmatn', 'Noto Naskh Arabic', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(239, 93, 168, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(142, 90, 216, 0.16), transparent 45%),
+        linear-gradient(165deg, var(--bg-top), var(--bg-bottom));
+      overflow-x: hidden;
+    }
+
+    /* پیتی نەرم لە پاشبنەما */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      bottom: -40px;
+      font-size: 20px;
+      opacity: 0.25;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.9) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.28;
+      }
+      85% {
+        opacity: 0.25;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.15) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    .phone-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 410px;
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 28px;
+      padding: 20px 18px 24px;
+      box-shadow: var(--shadow);
+      animation: cardEnter 0.35s ease;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed #ebd6e7;
+    }
+
+    .step-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-purple-dark);
+      background: var(--soft-pill);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #e2cee4;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple));
+    }
+
+    .dot.done {
+      background: var(--accent-purple);
+    }
+
+    .screen {
+      display: none;
+      text-align: center;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .question-title {
+      margin: 4px 0 14px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .art-box {
+      background: linear-gradient(145deg, #fdf0f7, #f3ebfc);
+      border: 1.5px solid #ead6eb;
+      border-radius: 20px;
+      padding: 18px 14px 14px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-emoji {
+      font-size: 56px;
+      line-height: 1.2;
+      display: inline-block;
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .sub-badge {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-purple-dark);
+      background: #ffffff;
+      border: 1px solid #e7d1ea;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .story-box {
+      background: #faf1f7;
+      border: 1px solid #eed9ea;
+      border-radius: 18px;
+      padding: 14px 14px;
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(142, 90, 216, 0.28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 26px rgba(142, 90, 216, 0.36);
+    }
+
+    /* ناوچەی دوگمەی هەڵاتوو لە قۆناغی یەکەم */
+    .runaway-zone {
+      position: relative;
+      height: 62px;
+      margin-top: 10px;
+      border-radius: 16px;
+      background: #fdf4fa;
+      border: 1px dashed #e6cfe4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-no {
+      position: absolute;
+      width: auto;
+      padding: 9px 18px;
+      font-size: 14px;
+      border-radius: 12px;
+      background: #ffe8ee;
+      color: var(--accent-rose);
+      border: 1.5px solid #f7c2cf;
+      transition: left 0.18s ease, top 0.18s ease, transform 0.15s ease;
+    }
+
+    /* قۆناغی دووەم: پێنوەری دڵ */
+    .meter-card {
+      background: #fdf3fa;
+      border: 1.5px solid #ebd5e9;
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin-bottom: 16px;
+    }
+
+    .meter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .status-tag {
+      background: #fff;
+      color: var(--accent-purple-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #e7d1ea;
+    }
+
+    .heart-meter-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 6px auto 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .heart-bg,
+    .heart-fill {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 74px;
+      line-height: 1;
+    }
+
+    .heart-bg {
+      filter: grayscale(1) opacity(0.28);
+    }
+
+    .heart-fill {
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 0.08s linear;
+      filter: drop-shadow(0 6px 14px rgba(239, 93, 168, 0.35));
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #ecdcf0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple));
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    .hint-text {
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 22px;
+      font-weight: 600;
+    }
+
+    .btn-hold {
+      background: linear-gradient(135deg, #7b4fd4, #e5539e);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(123, 79, 212, 0.28);
+    }
+
+    .btn-hold.holding {
+      transform: scale(0.98);
+      box-shadow: 0 0 0 6px rgba(239, 93, 168, 0.22);
+    }
+
+    /* قۆناغی سێیەم: هەڵبژاردنی دیاری */
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .gift-chip {
+      background: #fff;
+      border: 1.5px solid #e7cfe5;
+      border-radius: 15px;
+      padding: 11px 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .gift-chip span.emoji {
+      font-size: 22px;
+    }
+
+    .gift-chip.selected {
+      background: linear-gradient(160deg, #ffeaf5, #f2e7ff);
+      border-color: var(--accent-purple);
+      color: var(--accent-purple-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(142, 90, 216, 0.16);
+    }
+
+    .gift-feedback {
+      font-size: 12.5px;
+      color: var(--accent-rose);
+      min-height: 20px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    /* قۆناغی چوارەم */
+    .summary-box {
+      background: #fdf2fa;
+      border: 1.5px solid #ead4e8;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-purple-dark);
+      margin-bottom: 16px;
+    }
+
+    .btn-secondary {
+      margin-top: 10px;
+      background: #f3e8f7;
+      color: var(--accent-purple-dark);
+      border: 1.5px solid #dec7ea;
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <main class="phone-frame">
+    <div class="top-bar">
+      <div class="step-label" id="stepLabel">نامەی دڵ ٠١</div>
+      <div class="dots">
+        <span class="dot active" data-dot="0"></span>
+        <span class="dot" data-dot="1"></span>
+        <span class="dot" data-dot="2"></span>
+        <span class="dot" data-dot="3"></span>
+      </div>
+    </div>
+
+    <!-- قۆناغی ١ -->
+    <section class="screen active" id="screen-0">
+      <h1 class="question-title">ئاشتدەبیتەوە لەگەڵم گیانم... 🥺💔؟</h1>
+
+      <div class="art-box">
+        <div class="avatar-emoji">🧸</div>
+        <div><span class="sub-badge">چاوەڕێی زەردەخەنەتم 💜✨</span></div>
+      </div>
+
+      <p class="story-box">
+        ماوەیەکە بێ قسە و زەردەخەنەی تۆ دڵم زۆر تەنگ بووە... با هەموو عاجزییەک لەبیر بکەین و دووبارە دڵمان بێتەوە یەک 🫂🌸
+      </p>
+
+      <button class="btn btn-primary" onclick="goToStep(1)">بەڵێ، ئاشتبوومەوە 💜</button>
+
+      <div class="runaway-zone" id="runawayZone">
+        <button class="btn-no" id="noBtn" type="button">نەخێر ✕</button>
+      </div>
+    </section>
+
+    <!-- قۆناغی ٢ -->
+    <section class="screen" id="screen-1">
+      <h2 class="question-title">عاجزییەکە لابە و دڵم پڕ بکەوە 🩹🥺</h2>
+
+      <div class="story-box">
+        بەردەوام بە لەسەر پەندەمۆرەکە ڕابگرە تا عاجزییەکە نەمێنێت و بگاتە ١٠٠٪ ✏️💜💖
+      </div>
+
+      <div class="meter-card">
+        <div class="meter-header">
+          <span class="status-tag" id="angerStatus">هێشتا عاجزە</span>
+          <span id="percentText">0%</span>
+        </div>
+
+        <div class="heart-meter-wrap">
+          <div class="heart-bg">💜</div>
+          <div class="heart-fill" id="heartFill">💖</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="hint-text" id="meterHint">پەنجە یان ماوس لەسەر دوگمەی خوارەوە ڕابگرە</div>
+      </div>
+
+      <button class="btn btn-hold" id="holdBtn" type="button">
+        ✏️ ڕابگرە بۆ پڕکردنەوەی دڵ
+      </button>
+    </section>
+
+    <!-- قۆناغی ٣ -->
+    <section class="screen" id="screen-2">
+      <h2 class="question-title">کامەیانم پێ دەدەیت بۆ ئاشتبوونەوە؟ 🥺💕</h2>
+
+      <div class="art-box">
+        <div class="avatar-emoji">🌷</div>
+        <div><span class="sub-badge">با پەیمانی ئاشتی ببەستین 🫂💜</span></div>
+      </div>
+
+      <p class="story-box">
+        دڵنیام بە تەواوی لێم خۆشبوویت، یەکێک (یان هەمووی!) هەڵبژێرە تا بە تەواوی ئاشتبینەوە 🌸✨
+      </p>
+
+      <div class="gifts-grid">
+        <button class="gift-chip" type="button" data-gift="باوەشێکی توند 🫂">
+          <span class="emoji">🫂</span>
+          <span>باوەشێکی توند</span>
+        </button>
+        <button class="gift-chip" type="button" data-gift="گوڵێکی جوان 💐">
+          <span class="emoji">💐</span>
+          <span>گوڵێکی جوان</span>
+        </button>
+        <button class="gift-chip" type="button" data-gift="شۆکۆلاتە و قاوە 🍫☕">
+          <span class="emoji">🍫☕</span>
+          <span>شۆکۆلاتە و قاوە</span>
+        </button>
+      </div>
+
+      <div class="gift-feedback" id="giftFeedback"></div>
+
+      <button class="btn btn-primary" id="confirmGiftsBtn" type="button">
+        مۆرکردنی ئاشتبوونەوە ❤️
+      </button>
+    </section>
+
+    <!-- قۆناغی ٤ -->
+    <section class="screen" id="screen-3">
+      <h2 class="question-title">زۆر دڵخۆشم ئاشتبووینەوە گیانم! 💜💜</h2>
+
+      <div class="art-box">
+        <div class="avatar-emoji">💑</div>
+        <div><span class="sub-badge">من و تۆ پێکەوە ✨</span></div>
+      </div>
+
+      <p class="story-box">
+        سوپاس کە دڵت نەرم بوو و دیسان بوونەوە هۆکاری زەردەخەنەم! 🫂🤍 بەڵێن بێت هەرگیز دڵت نەشکێنم و هەمیشە دڵخۆشت بکەم 🌸💕
+      </p>
+
+      <div class="summary-box" id="finalSummary">
+        مۆری دڵ ١٠٠٪ 💌
+      </div>
+
+      <button class="btn btn-secondary" type="button" onclick="resetExperience()">
+        دووبارە کردنەوە ↻
+      </button>
+    </section>
+  </main>
+
+  <script>
+    const stepTitles = [
+      "نامەی دڵ ٠١",
+      "پێنوەری دڵ ٠٢",
+      "دیاری ئاشتی ٠٣",
+      "پەیمانی دڵ ٠٤"
+    ];
+
+    let currentStep = 0;
+    let progress = 0;
+    let holdInterval = null;
+    let step2Completed = false;
+    const selectedGifts = new Set();
+
+    function goToStep(index) {
+      currentStep = index;
+      document.getElementById("stepLabel").textContent = stepTitles[index];
+
+      document.querySelectorAll(".screen").forEach((el, i) => {
+        el.classList.toggle("active", i === index);
+      });
+
+      document.querySelectorAll(".dot").forEach((dot, i) => {
+        dot.classList.remove("active", "done");
+        if (i < index) dot.classList.add("done");
+        if (i === index) dot.classList.add("active");
+      });
+
+      if (index === 0) {
+        centerNoButton();
+      }
+    }
+
+    /* دوگمەی هەڵاتوو */
+    const zone = document.getElementById("runawayZone");
+    const noBtn = document.getElementById("noBtn");
+
+    function centerNoButton() {
+      const zoneRect = zone.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      noBtn.style.left = `${Math.max(6, (zoneRect.width - (btnRect.width || 80)) / 2)}px`;
+      noBtn.style.top = `${Math.max(6, (zoneRect.height - (btnRect.height || 38)) / 2)}px`;
+    }
+
+    function moveNoButton() {
+      const maxX = Math.max(8, zone.clientWidth - noBtn.offsetWidth - 8);
+      const maxY = Math.max(6, zone.clientHeight - noBtn.offsetHeight - 6);
+      const randX = Math.floor(Math.random() * maxX);
+      const randY = Math.floor(Math.random() * maxY);
+      noBtn.style.left = `${randX}px`;
+      noBtn.style.top = `${randY}px`;
+    }
+
+    noBtn.addEventListener("pointerenter", moveNoButton);
+    noBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    /* قۆناغی ٢: پڕکردنەوەی دڵ */
+    const holdBtn = document.getElementById("holdBtn");
+    const progressFill = document.getElementById("progressFill");
+    const heartFill = document.getElementById("heartFill");
+    const percentText = document.getElementById("percentText");
+    const angerStatus = document.getElementById("angerStatus");
+    const meterHint = document.getElementById("meterHint");
+
+    function updateMeterUI() {
+      const rounded = Math.min(100, Math.round(progress));
+      progressFill.style.width = `${rounded}%`;
+      percentText.textContent = `${rounded}%`;
+      heartFill.style.clipPath = `inset(${100 - rounded}% 0 0 0)`;
+
+      if (rounded < 35) {
+        angerStatus.textContent = "هێشتا عاجزە";
+        meterHint.textContent = "خەریکە عاجزییەکە کەم دەبێتەوە... ڕابگرە!";
+      } else if (rounded < 85) {
+        angerStatus.textContent = "خەریکە دەکرێتەوە";
+        meterHint.textContent = "دڵ خەریکە دەکرێتەوە بۆ ئاشتبوونەوە...";
+      } else if (rounded < 100) {
+        angerStatus.textContent = "زۆر نزیکە";
+        meterHint.textContent = "کەمێکی ماوە دڵ پڕ ببێتەوە! ١٠٠٪";
+      } else {
+        angerStatus.textContent = "ئاشتبووەوە!";
+        meterHint.textContent = "١٠٠٪ ئاشتبوونەوە! بەرەو هەنگاوی داهاتوو!";
+      }
+    }
+
+    function startHolding(e) {
+      e.preventDefault();
+      if (step2Completed || holdInterval) return;
+
+      holdBtn.classList.add("holding");
+      holdInterval = setInterval(() => {
+        progress += 2.4;
+        updateMeterUI();
+
+        if (progress >= 100) {
+          progress = 100;
+          updateMeterUI();
+          stopHolding();
+          step2Completed = true;
+          setTimeout(() => goToStep(2), 550);
+        }
+      }, 30);
+    }
+
+    function stopHolding() {
+      holdBtn.classList.remove("holding");
+      if (holdInterval) {
+        clearInterval(holdInterval);
+        holdInterval = null;
+      }
+    }
+
+    holdBtn.addEventListener("pointerdown", startHolding);
+    window.addEventListener("pointerup", stopHolding);
+    window.addEventListener("pointercancel", stopHolding);
+    holdBtn.addEventListener("pointerleave", stopHolding);
+
+    /* قۆناغی ٣: هەڵبژاردنی دیاری */
+    const giftFeedback = document.getElementById("giftFeedback");
+    const finalSummary = document.getElementById("finalSummary");
+
+    document.querySelectorAll(".gift-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const giftName = chip.dataset.gift;
+        chip.classList.toggle("selected");
+        if (selectedGifts.has(giftName)) {
+          selectedGifts.delete(giftName);
+        } else {
+          selectedGifts.add(giftName);
+        }
+        giftFeedback.textContent = "";
+      });
+    });
+
+    document.getElementById("confirmGiftsBtn").addEventListener("click", () => {
+      if (selectedGifts.size === 0) {
+        giftFeedback.textContent = "هەمووی هەڵبژێرە! یان لانی کەم یەک دیاری دیاری بکە 💌";
+        return;
+      }
+
+      const list = Array.from(selectedGifts).join(" • ");
+      finalSummary.textContent = `دیاری ئاشتی: ${list} 💜`;
+      goToStep(3);
+    });
+
+    function resetExperience() {
+      progress = 0;
+      step2Completed = false;
+      stopHolding();
+      updateMeterUI();
+
+      selectedGifts.clear();
+      document.querySelectorAll(".gift-chip").forEach((c) => c.classList.remove("selected"));
+      giftFeedback.textContent = "";
+      finalSummary.textContent = "مۆری دڵ ١٠٠٪ 💌";
+
+      goToStep(0);
+    }
+
+    /* دڵی سەرەکی لە پاشبنەما */
+    const floatingContainer = document.getElementById("floatingHearts");
+    const symbols = ["💜", "💖", "🌸", "✨", "💕"];
+    for (let i = 0; i < 14; i++) {
+      const span = document.createElement("span");
+      span.textContent = symbols[i % symbols.length];
+      span.style.left = `${(i * 7.5) % 96}%`;
+      span.style.animationDuration = `${8 + (i % 5) * 2.2}s`;
+      span.style.animationDelay = `${(i % 6) * -1.8}s`;
+      floatingContainer.appendChild(span);
+    }
+
+    window.addEventListener("load", centerNoButton);
+    window.addEventListener("resize", () => {
+      if (currentStep === 0) centerNoButton();
+    });
+  </script>
+</body>
+</html>
